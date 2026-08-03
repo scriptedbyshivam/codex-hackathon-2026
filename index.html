@@ -172,7 +172,7 @@ muteBtn.textContent=Audio.isMuted()?'\u{1F507}':'\u{1F509}';
 
 /* ===== STATE ===== */
 let state='TITLE',score=0,combo=0,best=0,coinsCollected=0,maxCombo=0,timeAlive=0;
-let reactionTimes=[],flipIntervals=[],lastFlipTime=0,panicFlips=0,focusHistory=[];
+let reactionTimes=[],flipIntervals=[],lastFlipTime=0,panicFlips=0,focusHistory=[],focusHistT=0;
 let zenActive=false,zenBreathPhase=0,zenBreathTimer=0;
 let topScores=[],achievements={},achQueue=[];
 const scoreRef={get val(){return score}};
@@ -323,9 +323,9 @@ function initBg(){
 function update(dt){
   if(state!=='PLAYING')return;
   timeAlive+=dt;
-  this.focusHistT = (this.focusHistT || 0) + dt;
-  if(this.focusHistT >= 1.0) {
-    this.focusHistT = 0;
+  focusHistT += dt;
+  if(focusHistT >= 1.0) {
+    focusHistT = 0;
     focusHistory.push(getFocusScore());
     if(focusHistory.length > 20) focusHistory.shift();
   }
