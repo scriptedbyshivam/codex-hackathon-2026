@@ -104,3 +104,43 @@ During Zen Mode, a low-frequency hum is generated procedurally to guide box-brea
   Oscillator (105Hz Sine) ---> GainNode (Breathing Envelope) ---> MasterGain ---> AudioContext
   ```
 
+---
+
+## 8. WebAudio Spectrum Analysis (Visualizer)
+A frequency analyzer node is connected directly to the master gain path to drive real-time background visualizations.
+- **Node Routing**:
+  ```
+  Sound Sources (SFX / Bass) ---> MasterGainNode ---> AnalyserNode (FFT Size 128) ---> Speakers
+  ```
+- **Spectrum Rendering**: The rendering loop retrieves current frequency bin byte data using `analyser.getByteFrequencyData()`. A dynamic mountain-like waveform shape is calculated and screen-blended (`ctx.globalCompositeOperation = 'screen'`) in the background sky layer, scaling each bar's height based on frequency amplitudes.
+
+---
+
+## 9. Rhythm Synchronization Mechanics
+In Rhythm Sync mode, gameplay obstacles are synchronized to the music.
+- **Beat Spawning**: When the beat scheduler triggers a note, it calls `spawnRhythmOb(beatTime)`. To make the obstacle reach the player's horizontal coordinate (`playerX`) exactly at the millisecond the note plays:
+  $$\Delta t_{beat} = t_{beat} - t_{current}$$
+  $$X_{spawn} = playerX + Speed \times \Delta t_{beat}$$
+- **Rhythm Feedback Math**: When a gravity flip occurs, the system evaluates the absolute time difference between the current audio context time and the nearest obstacle's scheduled beat time:
+  $$\text{Timing Difference} = |t_{current} - t_{beat}|$$
+  - **Perfect**: $\text{Difference} < 80\text{ms}$
+  - **Great**: $\text{Difference} < 160\text{ms}$
+  - **Good**: $\text{Difference} < 260\text{ms}$
+  - **Off-Beat**: $\text{Difference} \ge 260\text{ms}$
+
+---
+
+## 10. Local Session History Serialization
+To track cognitive freshness over multiple sessions, Flux saves historical metrics in the browser's sandbox.
+- **Data Shape**:
+  ```json
+  {
+    "score": 45,
+    "focus": 88,
+    "fatigue": 22,
+    "date": 1782974910243
+  }
+  ```
+- **Serialization**: Appended to a JSON list serialized in `localStorage` under key `flux_history` upon death. The list size is capped at the last 8 runs to prevent memory storage bloating.
+
+
