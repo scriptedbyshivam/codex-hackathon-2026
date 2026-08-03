@@ -1,20 +1,28 @@
-# 🧘 Flux: Flow-State Trainer & Micro-Break Companion
+# 🧘 Flux: Cognitive Flow-State Trainer
 
 > A single-file, compile-free, zero-dependency cognitive wellness tool and arcade runner. Designed to combat programmer burnout and evaluate real-time attention dynamics.
+
+---
+
+## 📋 Project Metadata
+* **Lead Developer:** Shivam Maurya
+* **Selected Track:** Vibe Coding / Games / Creative
+* **Project Type:** Single-File Static Web Application (Offline-First)
+* **Target Audience:** Desk workers, software engineers, and digital professionals experiencing cognitive fatigue.
 
 ---
 
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Web Audio API](https://img.shields.io/badge/Web_Audio-Procedural-00f0ff)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
 [![Canvas 2D](https://img.shields.io/badge/HTML5_Canvas-DPR_Aware-ffd93d)](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D)
-[![Offline First](https://img.shields.io/badge/Offline_First-Yes-4ecdc4)](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
-[![Anti Burnout](https://img.shields.io/badge/Wellness-Anti--Burnout-ff6b6b)](#)
+[![Offline First](https://img.shields.io/badge/Offline_First-Yes-4ecdc4)](#)
+[![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployed-000000?logo=vercel&logoColor=white)](https://codex-hackathon-drab.vercel.app/)
 
 ---
 
 ## 📖 Overview
 
-**Flux** is a self-contained web application designed as an anti-burnout tool for developers and desk workers. In today's high-pressure engineering environments, continuous screen time leads to severe cognitive fatigue, repetitive stress, and loss of concentration. 
+**Flux** is designed as a zero-friction "Flow-State Trainer." It serves as a high-performance gravity-flip runner integrated with real-time cognitive telemetry, interactive data visualization, and deep audio-guided meditation.
 
 Instead of scrolling social media during work pauses, Flux invites users to play a quick, high-focus reflex game. By capturing millisecond-level input patterns, the system calculates cognitive focus metrics in real time. Upon game completion, players receive a detailed focus dynamics report and can engage in an audio-guided breathing exercise to reset their minds before returning to work.
 
@@ -22,64 +30,56 @@ Everything runs locally by double-clicking a single [index.html](file:///c:/User
 
 ---
 
-## 🧠 Core Wellness Systems
+## 🧠 Problem Statement: Desk Burnout & Cognitive Fatigue
 
-### 1. Real-Time Attention Telemetry
-Flux measures the player's cognitive state through input telemetry. Rather than simply tracking score, the engine monitors raw interaction metrics:
-*   **Obstacle Reaction Latency ($T_r$):** The precise millisecond interval between an obstacle entering the screen scroll region and the player's gravity flip.
-*   **Input Rhythm Consistency ($Var(T_f)$):** The variance in time elapsed between consecutive gravity flips. A calm flow state results in a stable rhythm, while exhaustion results in highly irregular timing.
-*   **Panic-Tapping Frequency ($P_{tap}$):** Counts occurrences of consecutive inputs registered within $180\text{ms}$. High panic-tapping indicates frantic, uncoordinated reactions rather than focused planning.
+Modern professionals face significant mental exhaustion due to prolonged screen focus. Current wellness solutions often fall short due to:
+*   **Heavy Friction:** Requirements for logins, downloads, paid accounts, or active internet connections.
+*   **Passive Breaks:** Static screens fail to actively "reset" focus or measure actual cognitive recovery.
+*   **Lack of Telemetry:** Users cannot quantify their fatigue levels or track reaction latency to determine if focus has truly returned.
 
-#### Telemetry Mathematics
-The telemetry engine applies two core formulas to evaluate performance:
+---
 
-*   **Focus Score ($S_{focus}$):** Scales from 10 to 100 based on reaction variance and input accuracy:
+## ⚙️ Technical Architecture (Zero-Dependency)
+
+Flux is built as a 100% self-contained single-file codebase, ensuring it can run anywhere—even from a flash drive without an internet connection.
+
+| Component | Technology | Implementation Details |
+| :--- | :--- | :--- |
+| **Rendering** | HTML5 Canvas 2D | Uses dynamic Device Pixel Ratio (DPR) normalization for rendering crisp, high-resolution graphics on 4K/Retina displays. |
+| **Logic** | Vanilla JavaScript | ES6+ Strict Mode operating at 60 FPS utilizing `requestAnimationFrame` with delta-time (`dt`) clamping at `0.05` to prevent tunneling. |
+| **Audio** | Web Audio API | 100% procedural sound (oscillators, buffers, filters); zero external audio files. |
+| **Analytics** | AnalyserNode | FFT size 128 connected to master output for real-time frequency-driven sky visualizations. |
+| **Storage** | localStorage | Client-side sandboxed serialization for scores, visual theme settings, and long-term focus trends. |
+
+---
+
+## 🎯 Core Mechanics & Scientific Telemetry
+
+### A. Cognitive Telemetry Engine
+The engine monitors physical inputs during gameplay to compute two primary attention metrics in real time:
+
+*   **Focus Score (0-100):** Derived from reaction times. The system calculates the distance to obstacles during gravity flips:
     $$S_{focus} = \max\left(10, \min\left(100, 95 - (P_{tap} \times 4 + Var(T_r) \times 250) + \min(25, Combo \times 1.5)\right)\right)$$
-*   **Fatigue Index ($I_{fatigue}$):** Scales from 0 to 100, evaluating tap-rhythm variance and stress panic triggers:
+    Where $Var(T_r)$ represents the statistical variance of obstacle reaction latency, and $P_{tap}$ represents panic flips (<180ms intervals).
+*   **Fatigue Index (0-100):** Evaluated through tapping interval variance. High "panic-tapping" frequency indicates increased cognitive load:
     $$I_{fatigue} = \min\left(65, \frac{Var(T_f)}{15000}\right) + \min(35, P_{tap} \times 5)$$
 
-### 2. Interactive Analytics Dashboard
-Upon game over, Flux transitions into a split-screen analytics layout:
+### B. Interactive Analytics Dashboard
+Upon game over, Flux transitions into a split-screen dashboard displaying:
 *   **Radial Progress Gauges:** Renders focus and fatigue scores with color-coded alerts indicating cognitive wellness levels.
-*   **Focus Timeline Graph:** A canvas-drawn line chart showing your focus changes second-by-second across the run, letting you see exactly when your concentration lapsed.
+*   **Focus Timeline Chart:** A canvas-drawn line chart showing your focus changes second-by-second across the run, letting you see exactly when your concentration lapsed.
+*   **Historic Insights:** Accessible via the `📈` button or pressing `I`, rendering a detailed progress chart comparing focus vs fatigue across your last 8 sessions.
 
-### 3. Guided Box Breathing (Zen Mode)
-Clicking the 🧘 icon or pressing `Z` shifts the application into a meditation state:
-*   **Visual Guide:** Renders an expanding and contracting circle guiding the user through Box Breathing cycles (4s Inhale, 4s Hold, 4s Exhale, 4s Hold).
-*   **Auditory Guided Hum:** The WebAudio engine synthesizes a low-frequency $105\text{Hz}$ sine wave (G2 note) that matches the breathing cycle. The volume rises slowly during inhalation and fades out during exhalation, creating a calming, immersive experience.
+### C. ZenGuided Box Breathing Mode
+Accessed via the 🧘 button or `Z` key, this mode transitions the application into a meditative environment:
+*   **Visual Coaching:** An expanding visual guide leads the user through Box Breathing (4s Inhale, 4s Hold, 4s Exhale, 4s Hold).
+*   **Auditory Guide:** A synthesized $105\text{Hz}$ deep sine wave (G2 note) pulses in volume envelope sync with the breath cycle, providing a calming immersive guide.
 
-### 4. Real-Time WebAudio Spectrum Visualizer
-The background features an interactive frequency waveform visualizer:
-*   **Audio Analyser Integration:** Reads frequencies directly from the master gain node using WebAudio `AnalyserNode`.
-*   **Dynamic Sky Waves:** Renders a glowing, screen-blended audio spectrum wave in the background sky, pulsing in real time to the beats and sound effects.
-
-### 5. Historic Cognitive Insights
-Tracks long-term freshness and concentration trends:
-*   **Session History Storage:** Saves performance parameters (Focus, Fatigue, Score) to a local list in `localStorage` after each run.
-*   **Multi-Session Trend Dashboard:** Accessible via the `📈` button or pressing `I`, rendering a detailed progress chart comparing focus vs fatigue across your last 8 sessions.
-
----
-
-## 🎨 Sensory Themes (Accessibility)
-To prevent sensory overload, players can cycle through three custom visual themes by pressing `T` or clicking the `🎨` button:
-1.  **Sunset (Classic):** A rich gradient shifting through deep indigo, warm crimson, and amber twilight.
-2.  **Cyberpunk (High Contrast):** High-contrast neon cyan, hot pink, and dark purple grids to maximize readability.
-3.  **Zen Nordic (Muted):** Cool frost teal, slate blue, and grey fjord mist, designed to reduce visual strain.
-
----
-
-## ⚙️ Technical Architecture
-
-### 1. High-Performance Canvas Loop
-The rendering engine is engineered using pure Canvas 2D. 
-*   **DPR-Aware Scaling:** Dynamically scales the canvas based on the browser's `devicePixelRatio` to prevent blurring on high-resolution Retina screens.
-*   **Delta-Time Clamping:** Calculates real time delta (`dt`) between frames, clamping it to a maximum of `0.05` seconds. This prevents physics bugs or colliders tunneling through obstacles if frames drop.
-
-### 2. Procedural WebAudio Engine
-To keep the application entirely self-contained, Flux generates all audio on the fly:
-*   **Audio Synthesis:** Creates synth chimes, white-noise explosions, and power-up fanfares procedurally using standard Oscillator and Buffer nodes.
-*   **Sequenced Bassline:** Schedules an 8-note synth bassline using a forward scheduler. The tempo is tied directly to the player's score via the `CFG.beat(score)` function, increasing the tempo dynamically as the game intensifies.
-*   **Autoplay Compliance:** Initializes the AudioContext lazily on the first user interaction (touch, click, key press) to comply with browser safety guidelines.
+### D. Visual Accessibility & Themes
+Users can cycle through three distinct color-blind-friendly themes (T key) designed for different environmental needs:
+1.  **Sunset (Classic):** Indigo, crimson, and amber twilight gradients.
+2.  **Cyberpunk (High Contrast):** Neon cyan, hot pink, and dark grids for low-vision accessibility.
+3.  **Zen Nordic (Muted):** Muted slate, grey mist, and frost-blue to reduce sensory overload.
 
 ---
 
@@ -124,3 +124,9 @@ To launch with a hot-reloading Vite dev server:
 npm install
 npm run dev
 ```
+
+---
+
+## 🔗 Project Links
+*   **Live Deployment Link:** [https://codex-hackathon-drab.vercel.app/](https://codex-hackathon-drab.vercel.app/)
+*   **GitHub Repository:** [https://github.com/scriptedbyshivam/codex-hackathon-2026](https://github.com/scriptedbyshivam/codex-hackathon-2026)
