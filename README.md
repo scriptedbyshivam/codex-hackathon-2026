@@ -130,3 +130,4 @@ npm run dev
 ## 🔗 Project Links
 *   **Live Deployment Link:** [https://codex-hackathon-drab.vercel.app/](https://codex-hackathon-drab.vercel.app/)
 *   **GitHub Repository:** [https://github.com/scriptedbyshivam/codex-hackathon-2026](https://github.com/scriptedbyshivam/codex-hackathon-2026)
+*   **Google Doc Project Description:** [Google Doc Link](https://docs.google.com/document/d/1-BQzJ5J4RmQKLXLNiX9MR8FtNwmu_eq48dsbi44Hj6k/edit?tab=t.0#heading=h.1zth0a3mhug3)
