@@ -1,6 +1,6 @@
 # 🧘 Flux: Flow-State Trainer & Micro-Break Companion
 
-> **An Interactive Cognitive Wellness Tool & Offline-First Retro Runner Built Entirely by OpenAI Codex.**
+> A single-file, compile-free, zero-dependency cognitive wellness tool and arcade runner. Designed to combat programmer burnout and evaluate real-time attention dynamics.
 
 ---
 
@@ -10,109 +10,111 @@
 [![Offline First](https://img.shields.io/badge/Offline_First-Yes-4ecdc4)](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API)
 [![Anti Burnout](https://img.shields.io/badge/Wellness-Anti--Burnout-ff6b6b)](#)
 
-Flux is a single-file, compile-free, zero-dependency flow-state trainer designed to combat developer burnout and cognitive fatigue. Running completely client-side by double-clicking [index.html](file:///c:/Users/Shivam%20Maurya/Desktop/project-bolt-sb1-kvihrgs8/project/index.html), Flux calculates focus levels using real-time tapping telemetry, renders dynamic visual analytics, and provides audio-guided Box Breathing exercises to help programmers reset their minds during micro-breaks.
+---
+
+## 📖 Overview
+
+**Flux** is a self-contained web application designed as an anti-burnout tool for developers and desk workers. In today's high-pressure engineering environments, continuous screen time leads to severe cognitive fatigue, repetitive stress, and loss of concentration. 
+
+Instead of scrolling social media during work pauses, Flux invites users to play a quick, high-focus reflex game. By capturing millisecond-level input patterns, the system calculates cognitive focus metrics in real time. Upon game completion, players receive a detailed focus dynamics report and can engage in an audio-guided breathing exercise to reset their minds before returning to work.
+
+Everything runs locally by double-clicking a single [index.html](file:///c:/Users/Shivam%20Maurya/Desktop/project-bolt-sb1-kvihrgs8/project/index.html) file. There are no assets to load, no compilers to run, and no network dependencies.
 
 ---
 
-## 🎯 Hackathon Criteria Fit (The Winning Edge)
+## 🧠 Core Wellness Systems
 
-### 1. Technical Execution (50%)
-*   **Zero External Assets:** The entire application resides in a single `index.html`. Every visual element, color palette, particle burst, and sound effect is generated procedurally at runtime.
-*   **High Performance Loop:** A 60 FPS target loop driven by `requestAnimationFrame` with a clamped delta-time (`dt <= 0.05`) to prevent collision tunneling or frame-rate drops from breaking physics.
-*   **DPR-Aware Graphics:** Dynamically adjusts rendering matrix using `ctx.setTransform(devicePixelRatio, ...)` to ensure ultra-sharp pixel fidelity on high-DPI (Retina) screens.
+### 1. Real-Time Attention Telemetry
+Flux measures the player's cognitive state through input telemetry. Rather than simply tracking score, the engine monitors raw interaction metrics:
+*   **Obstacle Reaction Latency ($T_r$):** The precise millisecond interval between an obstacle entering the screen scroll region and the player's gravity flip.
+*   **Input Rhythm Consistency ($Var(T_f)$):** The variance in time elapsed between consecutive gravity flips. A calm flow state results in a stable rhythm, while exhaustion results in highly irregular timing.
+*   **Panic-Tapping Frequency ($P_{tap}$):** Counts occurrences of consecutive inputs registered within $180\text{ms}$. High panic-tapping indicates frantic, uncoordinated reactions rather than focused planning.
 
-### 2. Impact & Problem Fit (20%)
-*   **The Problem:** Developers suffer from long hours of typing, sensory fatigue, and burnout, which lowers focus.
-*   **The Solution:** Flux is a cognitive diagnostic tool. Instead of wasting micro-breaks scrolling social media, developers play a fast-paced 60-second reflex round. Flux analyzes their performance trends and guides them through visual and auditory box-breathing to restore calm and focus.
+#### Telemetry Mathematics
+The telemetry engine applies two core formulas to evaluate performance:
 
-### 3. Use of Codex (15%)
-*   **Depth of Agentic Flow:** Flux was built through a multi-session agentic pipeline. Codex planned the architecture, implemented the physics layers, layered visual juice, synthesized WebAudio, and engineered the telemetry engine.
-*   **Detailed Traceability:** Every prompting step and architecture decision is transparently documented inside [.codex/prompt_history.md](.codex/prompt_history.md) and [.codex/agent_architecture.md](.codex/agent_architecture.md).
+*   **Focus Score ($S_{focus}$):** Scales from 10 to 100 based on reaction variance and input accuracy:
+    $$S_{focus} = \max\left(10, \min\left(100, 95 - (P_{tap} \times 4 + Var(T_r) \times 250) + \min(25, Combo \times 1.5)\right)\right)$$
+*   **Fatigue Index ($I_{fatigue}$):** Scales from 0 to 100, evaluating tap-rhythm variance and stress panic triggers:
+    $$I_{fatigue} = \min\left(65, \frac{Var(T_f)}{15000}\right) + \min(35, P_{tap} \times 5)$$
 
-### 4. Creativity & Originality (10%)
-*   **Real-Time Telemetry:** Integrates game mechanics with cognitive science, measuring millisecond-level input variance to score human fatigue.
-*   **Procedural Synth Engine:** Implements a full synthesizer, drum sequencer, and noise generator on top of the bare browser WebAudio API—delivering adaptive background scores with zero static audio files.
+### 2. Interactive Analytics Dashboard
+Upon game over, Flux transitions into a split-screen analytics layout:
+*   **Radial Progress Gauges:** Renders focus and fatigue scores with color-coded alerts indicating cognitive wellness levels.
+*   **Focus Timeline Graph:** A canvas-drawn line chart showing your focus changes second-by-second across the run, letting you see exactly when your concentration lapsed.
 
----
-
-## ⚙️ How It Works (Cognitive Telemetry)
-
-Flux acts as a passive diagnostic device by tracking three distinct input variables during play:
-
-1.  **Obstacle Reaction Latency ($T_r$):** The precise millisecond duration between an obstacle entering the screen scroll region and the player's gravity flip.
-2.  **Input Rhythm Consistency ($Var(T_f)$):** The variance in elapsed time between consecutive gravity flips. Controlled flow states produce low variance, whereas cognitive fatigue produces erratic pacing.
-3.  **Panic-Tapping Frequency ($P_{tap}$):** Triggers when consecutive inputs occur within $180\text{ms}$, signaling a loss of mechanical control and heightened anxiety.
-
-### The Telemetry Formulas
-
-#### 🧠 Focus Score ($S_{focus}$)
-Calculates focus levels out of 100:
-$$S_{focus} = \max\left(10, \min\left(100, 95 - (P_{tap} \times 4 + Var(T_r) \times 250) + \min(25, Combo \times 1.5)\right)\right)$$
-
-#### 🥱 Fatigue Index ($I_{fatigue}$)
-Measures cognitive exhaustion levels:
-$$I_{fatigue} = \min\left(65, \frac{Var(T_f)}{15000}\right) + \min(35, P_{tap} \times 5)$$
+### 3. Guided Box Breathing (Zen Mode)
+Clicking the 🧘 icon or pressing `Z` shifts the application into a meditation state:
+*   **Visual Guide:** Renders an expanding and contracting circle guiding the user through Box Breathing cycles (4s Inhale, 4s Hold, 4s Exhale, 4s Hold).
+*   **Auditory Guided Hum:** The WebAudio engine synthesizes a low-frequency $105\text{Hz}$ sine wave (G2 note) that matches the breathing cycle. The volume rises slowly during inhalation and fades out during exhalation, creating a calming, immersive experience.
 
 ---
 
-## 🚀 Key Features
-
-*   **Flow Analytics Dashboard:** Renders split-screen analytics upon game over:
-    *   *Radial Progress Gauges*: Displays Focus Score and Fatigue Index.
-    *   *Timeline Line Graph*: Visualizes focus levels second-by-second across the entire run.
-*   **Zen Box Breathing Mode:** Accessible with one tap (`Z` or `🧘`). Renders a breathing circle coach directing 4s inhalation, 4s hold, 4s exhalation, and 4s hold, paired with a procedurally synthesized $105\text{Hz}$ low-frequency hum.
-*   **Selectable Sensory Themes:** Toggle palettes with `T` or the `🎨` button to cycle color spaces to match your focus environment:
-    *   *Sunset (Classic)*: Warm amber, crimson, and deep twilight gradients.
-    *   *Cyberpunk (High Contrast)*: Neon cyan, magenta, and dark grid gradients.
-    *   *Zen Nordic (Muted)*: Frost teal, slate blue, and grey fjord mist gradients.
-*   **Juicy Arcade Mechanics:** Features teleportation portals, expanding boss waves every 25 points, near-miss combo systems, shields, coin magnets, time freeze, and slow-motion powerups.
+## 🎨 Sensory Themes (Accessibility)
+To prevent sensory overload, players can cycle through three custom visual themes by pressing `T` or clicking the `🎨` button:
+1.  **Sunset (Classic):** A rich gradient shifting through deep indigo, warm crimson, and amber twilight.
+2.  **Cyberpunk (High Contrast):** High-contrast neon cyan, hot pink, and dark purple grids to maximize readability.
+3.  **Zen Nordic (Muted):** Cool frost teal, slate blue, and grey fjord mist, designed to reduce visual strain.
 
 ---
 
-## 🎮 Controls & Interface
+## ⚙️ Technical Architecture
 
-| Interaction | Action | Purpose |
+### 1. High-Performance Canvas Loop
+The rendering engine is engineered using pure Canvas 2D. 
+*   **DPR-Aware Scaling:** Dynamically scales the canvas based on the browser's `devicePixelRatio` to prevent blurring on high-resolution Retina screens.
+*   **Delta-Time Clamping:** Calculates real time delta (`dt`) between frames, clamping it to a maximum of `0.05` seconds. This prevents physics bugs or colliders tunneling through obstacles if frames drop.
+
+### 2. Procedural WebAudio Engine
+To keep the application entirely self-contained, Flux generates all audio on the fly:
+*   **Audio Synthesis:** Creates synth chimes, white-noise explosions, and power-up fanfares procedurally using standard Oscillator and Buffer nodes.
+*   **Sequenced Bassline:** Schedules an 8-note synth bassline using a forward scheduler. The tempo is tied directly to the player's score via the `CFG.beat(score)` function, increasing the tempo dynamically as the game intensifies.
+*   **Autoplay Compliance:** Initializes the AudioContext lazily on the first user interaction (touch, click, key press) to comply with browser safety guidelines.
+
+---
+
+## 🛠️ How It Was Built (The OpenAI Codex Story)
+
+Flux was built in an iterative, multi-stage agentic loop guided by **OpenAI Codex**. The project evolved through six major engineering milestones:
+
+1.  **Core Game Engine:** Establishing the Canvas rendering loop, constant-velocity horizontal scrolling, gravity-flip physics, and basic AABB collision detection.
+2.  **Visual Polish & Juice:** Engineering particle emitters, screen-shake triggers, motion trails, speed lines, and popup notifications.
+3.  **Procedural Audio System:** Developing the WebAudio synth wrapper, procedural SFX generators, and the ahead-of-time tempo scheduler.
+4.  **Mobile & State Handling:** Adding pointer event wrappers, local persistence handlers for scores, and visibility timers to pause the game automatically when switching browser tabs.
+5.  **Cognitive Telemetry & Dashboard:** Writing the timing collectors and math formulas to compute attention statistics, and drawing the analytics dashboard and line graph.
+6.  **Zen Mode & Accessibility Themes:** Coding the Box Breathing LFO volume-modulated synthesizer and designing the selectable color-theme configurations.
+
+Detailed records of each development step can be found inside [.codex/prompt_history.md](.codex/prompt_history.md) and [.codex/agent_architecture.md](.codex/agent_architecture.md).
+
+---
+
+## 🕹️ Controls & Keys
+
+| Action | Keys / Input | Purpose |
 | --- | --- | --- |
-| `Space` / `↑` / `W` / Tap | **Gravity Flip** | Toggle vertical positioning ceiling / floor |
-| `Z` / `🧘` button | **Zen Meditation** | Deactivate game, start Box Breathing break |
-| `T` / `🎨` button | **Sensory Theme** | Cycle Sunset $\rightarrow$ Cyberpunk $\rightarrow$ Zen Nordic |
-| `M` / `🔊` button | **Toggle Sound** | Mute / Unmute procedural synth engine |
-| `P` / `Esc` / `⏸` button | **Pause** | Freeze game state (auto-pauses on tab blur) |
-| `C` (on Game Over) | **Copy Analytics** | Share run metrics & focus stats to clipboard |
+| **Gravity Flip** | `Space` / `↑` / `W` / Tap | Toggle vertical positioning ceiling / floor |
+| **Zen Breathing** | `Z` / `🧘` button | Start Box Breathing session |
+| **Cycle Theme** | `T` / `🎨` button | Cycle color themes |
+| **Toggle Sound** | `M` / `🔊` button | Mute / Unmute procedural synth engine |
+| **Pause Game** | `P` / `Esc` / `⏸` button | Pause game state |
+| **Copy Analytics** | `C` (on Game Over) | Copy run statistics to clipboard |
 
 ---
 
-## 🛠️ Folder & Code Architecture
+## ⚡ Setup & Deployment
 
-Flux is designed for clean readability, using comments to divide sections within [index.html](file:///c:/Users/Shivam%20Maurya/Desktop/project-bolt-sb1-kvihrgs8/project/index.html):
-
-```
-index.html                     the complete app (Inline CSS + JS + Canvas 2D + WebAudio)
-PLANS.md                       milestone targets and initial design rules
-AGENTS.md                      developer constraints for coding assistants
-.codex/
-  ├── prompt_history.md        chronological prompt sessions and code iterations
-  └── agent_architecture.md    formulas, signal routing, and graphics math details
-vercel.json                    Vercel static deploy headers
-package.json                   Local development server configuration
-```
-
----
-
-## ⚡ Deployment & Local Run
-
-### Double-Click Play (Zero Install)
-Simply navigate to your project directory and double-click `index.html` to play fully offline.
+### Quick Play
+Simply download the directory and double-click `index.html` to run the application in any modern web browser.
 
 ### Local Development Server
-To test using a hot-reloading dev server:
+To launch with a hot-reloading Vite dev server:
 ```bash
 npm install
 npm run dev
 ```
 
-### Static Deploy (Vercel)
-Flux is configured for instantaneous static hosting:
+### Static Hosting
+Flux is optimized for instant deployment to static hosting platforms (like Vercel, Netlify, or GitHub Pages). A pre-configured `vercel.json` is included:
 ```bash
 npx vercel
 ```
