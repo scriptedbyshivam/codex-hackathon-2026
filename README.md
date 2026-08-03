@@ -53,12 +53,7 @@ The background features an interactive frequency waveform visualizer:
 *   **Audio Analyser Integration:** Reads frequencies directly from the master gain node using WebAudio `AnalyserNode`.
 *   **Dynamic Sky Waves:** Renders a glowing, screen-blended audio spectrum wave in the background sky, pulsing in real time to the beats and sound effects.
 
-### 5. Rhythm Sync Game Mode
-A custom training program that tests audio-visual synchronization:
-*   **Beat-Locked Spawns:** Obstacles are spawned exactly in sync with the beats of the procedural bassline.
-*   **Rhythm Feedback Engine:** Checks flip timing accuracy relative to the beat and triggers floating popups (`PERFECT!`, `GREAT!`, `GOOD!`, `OFF-BEAT`) based on millisecond differences.
-
-### 6. Historic Cognitive Insights
+### 5. Historic Cognitive Insights
 Tracks long-term freshness and concentration trends:
 *   **Session History Storage:** Saves performance parameters (Focus, Fatigue, Score) to a local list in `localStorage` after each run.
 *   **Multi-Session Trend Dashboard:** Accessible via the `📈` button or pressing `I`, rendering a detailed progress chart comparing focus vs fatigue across your last 8 sessions.
@@ -98,7 +93,7 @@ Flux was built in an iterative, multi-stage agentic loop guided by **OpenAI Code
 4.  **Mobile & State Handling:** Adding pointer event wrappers, local persistence handlers for scores, and visibility timers to pause the game automatically when switching browser tabs.
 5.  **Cognitive Telemetry & Dashboard:** Writing the timing collectors and math formulas to compute attention statistics, and drawing the analytics dashboard and line graph.
 6.  **Zen Mode & Accessibility Themes:** Coding the Box Breathing LFO volume-modulated synthesizer and designing the selectable color-theme configurations.
-7.  **Advanced Rhythmic & Analytics Expansion:** Integrating WebAudio Analyser nodes, building multi-run local storage serialization for tracking historic cognitive insights, and coding the beat-synchronized Rhythm Sync gameplay mode.
+7.  **Advanced UI & Analytics Expansion:** Integrating WebAudio Analyser nodes, and building multi-run local storage serialization for tracking historic cognitive insights dashboard.
 
 Detailed records of each development step can be found inside [.codex/prompt_history.md](.codex/prompt_history.md) and [.codex/agent_architecture.md](.codex/agent_architecture.md).
 
@@ -114,7 +109,6 @@ Detailed records of each development step can be found inside [.codex/prompt_his
 | **Toggle Sound** | `M` / `🔊` button | Mute / Unmute procedural synth engine |
 | **Pause Game** | `P` / `Esc` / `⏸` button | Pause game state |
 | **Cognitive Insights** | `I` / `📈` button | Toggle multi-run historic focus trends dashboard |
-| **Toggle Game Mode** | `R` (on Title screen) | Switch game mode between ENDLESS / RHYTHM |
 | **Copy Analytics** | `C` (on Game Over) | Copy run statistics to clipboard |
 
 ---

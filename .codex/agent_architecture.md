@@ -114,21 +114,7 @@ A frequency analyzer node is connected directly to the master gain path to drive
   ```
 - **Spectrum Rendering**: The rendering loop retrieves current frequency bin byte data using `analyser.getByteFrequencyData()`. A dynamic mountain-like waveform shape is calculated and screen-blended (`ctx.globalCompositeOperation = 'screen'`) in the background sky layer, scaling each bar's height based on frequency amplitudes.
 
----
 
-## 9. Rhythm Synchronization Mechanics
-In Rhythm Sync mode, gameplay obstacles are synchronized to the music.
-- **Beat Spawning**: When the beat scheduler triggers a note, it calls `spawnRhythmOb(beatTime)`. To make the obstacle reach the player's horizontal coordinate (`playerX`) exactly at the millisecond the note plays:
-  $$\Delta t_{beat} = t_{beat} - t_{current}$$
-  $$X_{spawn} = playerX + Speed \times \Delta t_{beat}$$
-- **Rhythm Feedback Math**: When a gravity flip occurs, the system evaluates the absolute time difference between the current audio context time and the nearest obstacle's scheduled beat time:
-  $$\text{Timing Difference} = |t_{current} - t_{beat}|$$
-  - **Perfect**: $\text{Difference} < 80\text{ms}$
-  - **Great**: $\text{Difference} < 160\text{ms}$
-  - **Good**: $\text{Difference} < 260\text{ms}$
-  - **Off-Beat**: $\text{Difference} \ge 260\text{ms}$
-
----
 
 ## 10. Local Session History Serialization
 To track cognitive freshness over multiple sessions, Flux saves historical metrics in the browser's sandbox.
