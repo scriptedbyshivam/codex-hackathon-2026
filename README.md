@@ -101,7 +101,7 @@ Detailed records of each development step can be found inside [.codex/prompt_his
 
 ---
 
-## ⚡ Setup & Deployment
+## ⚡ Running Locally
 
 ### Quick Play
 Simply download the directory and double-click `index.html` to run the application in any modern web browser.
@@ -111,10 +111,4 @@ To launch with a hot-reloading Vite dev server:
 ```bash
 npm install
 npm run dev
-```
-
-### Static Hosting
-Flux is optimized for instant deployment to static hosting platforms (like Vercel, Netlify, or GitHub Pages). A pre-configured `vercel.json` is included:
-```bash
-npx vercel
 ```
