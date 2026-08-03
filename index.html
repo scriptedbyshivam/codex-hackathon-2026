@@ -773,7 +773,7 @@ function drawAchBanner(){
   const def=ACH_DEFS.find(d=>d.id===a.id);if(!def)return;
   const slideIn=clamp(elapsed/300,0,1),slideOut=elapsed>2700?clamp((3000-elapsed)/300,0,1):1;
   const slide=slideIn*slideOut;
-  const bw=240,bh=56,bx=W-bw-16,by=max(60,env(safe-area-inset-top))+50+(1-slide)*-80;
+  const bw=240,bh=56,bx=W-bw-16,by=Math.max(60,14)+50+(1-slide)*-80;
   ctx.globalAlpha=slide;
   ctx.fillStyle='rgba(26,26,46,.9)';roundRect(bx,by,bw,bh,12);ctx.fill();
   ctx.strokeStyle=hexRgba(C.coin,.4);ctx.lineWidth=1.5;ctx.stroke();
